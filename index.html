@@ -25,7 +25,7 @@ const el=id=>document.getElementById(id);let saved=[];let rating=0;try{saved=JSO
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
 function render(){const d=el('day').value==='today'?today():el('day').value, loc=el('location').value.toLowerCase().trim(), meal=el('meal').value;
-const visible=demos.filter(x=>((el('day').value==='today')||x.day.includes(d))&&(meal==='all'||x.meal===meal)&&(!loc||(x.name+' '+x.plaza+' '+x.area).toLowerCase().includes(loc)));
+const visible=demos.filter(x=>x.day.includes(d)&&(meal==='all'||x.meal===meal)&&(!loc||(x.name+' '+x.plaza+' '+x.area).toLowerCase().includes(loc)));
 el('cards').innerHTML=visible.length?visible.map(x=>`<article class="card"><div class="card-photo" style="background-image:url('${x.photo}')"><button class="save" data-save="${x.id}" aria-label="${saved.includes(x.id)?'Remove from':'Save to'} My Places: ${escapeHtml(x.name)}" aria-pressed="${saved.includes(x.id)}">${saved.includes(x.id)?'♥':'♡'}</button></div><div class="card-body"><h3>${escapeHtml(x.name)}</h3><p class="meta">⌖ ${escapeHtml(x.plaza)}</p><div class="deal">${escapeHtml(x.deal)}</div><button class="more" data-spot="${x.id}">View sample details</button></div></article>`).join(''):`<div class="empty">No sample deals match those filters. Try a different day, meal, or area. Verified listings will be connected later.</div>`;
 el('savedCount').textContent=saved.length?'('+saved.length+')':'';}
 function show(content){el('dialogBody').innerHTML=content;el('modal').classList.add('open');el('closeModal').focus();}
